@@ -1,12 +1,18 @@
 
 # nysOpenData
 
+[![CRAN status](https://www.r-pkg.org/badges/version/nysOpenData)](https://CRAN.R-project.org/package=nysOpenData)
+[![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/nysOpenData?color=blue)](https://r-pkg.org/pkg/nysOpenData)
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html)
+[![Project Status: Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![Codecov test coverage](https://codecov.io/gh/martinezc1/nysOpenData/branch/main/graph/badge.svg)](https://app.codecov.io/gh/martinezc1/nysOpenData)
+
 `nysOpenData` provides simple, reproducible access to datasets from
 the [NY State Open Data](https://data.ny.gov/) platform — directly from
 R, with **no API keys** or manual downloads required. The package is
 available on **CRAN**.
 
-Version **0.1.1** introduces a streamlined, catalog-driven interface for
+Version **0.1.3** introduces a streamlined, catalog-driven interface for
 NYS Open Data.
 
 The package provides three core functions:
@@ -40,6 +46,12 @@ via
 ------------------------------------------------------------------------
 
 ## Installation
+
+### From **CRAN**
+
+``` r
+install.packages("nysOpenData")
+```
 
 ### Development version (GitHub)
 
@@ -89,7 +101,10 @@ package provides a general interface for any Socrata-backed portal,
 This package is part of a broader ecosystem of tools for working with New York open data:
 
 - `nycOpenData` — streamlined access to NYC Open Data  
-- `nysOpenData` — streamlined access to NY State Open Data  
+- `nysOpenData` — streamlined access to NY State Open Data
+- `mtaOpenData` — streamlined access to MTA-related NY State Open Data
+- `chiOpenData` — streamlined access to Chicago-related City Open Data
+- `laOpenData`  — streamlined access to Los Angeles-related City Open Data
 
 Together, these packages provide a consistent, user-friendly interface for working with civic data across jurisdictions.
 

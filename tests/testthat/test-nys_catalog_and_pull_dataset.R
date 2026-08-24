@@ -1,20 +1,18 @@
 test_that("nys_list_datasets returns a catalog tibble with expected columns", {
-  skip_if_not_installed("vcr")
-  skip_if_not_installed("curl")
-  skip_if_no_cassette("nys_list_datasets_catalog")
+  skip_on_cran()
+  skip_if_offline()
 
-  vcr::use_cassette("nys_list_datasets_catalog", {
-    cat <- nys_list_datasets()
+  cat <- nys_list_datasets()
 
-    expect_s3_class(cat, "tbl_df")
-    expect_gte(nrow(cat), 1)
-    expect_true(all(c("key", "uid", "title") %in% names(cat)))
-  })
+  expect_s3_class(cat, "tbl_df")
+  expect_gte(nrow(cat), 1)
+  expect_true(all(c("key", "uid", "title") %in% names(cat)))
 })
 
 test_that("nys_pull_dataset returns a tibble, respects limits, supports filters + date/from/to", {
   skip_if_not_installed("vcr")
   skip_if_not_installed("curl")
+  skip_if_offline()
   skip_if_no_cassette("nys_pull_dataset_robust")
 
   dataset_uid <- "kwxv-fwze"
@@ -101,6 +99,7 @@ test_that("nys_pull_dataset returns a tibble, respects limits, supports filters 
 test_that("nys_pull_dataset supports lookup by generated key as well as UID", {
   skip_if_not_installed("vcr")
   skip_if_not_installed("curl")
+  skip_if_offline()
   skip_if_no_cassette("nys_pull_dataset_key_lookup")
 
   vcr::use_cassette("nys_pull_dataset_key_lookup", {
@@ -125,6 +124,7 @@ test_that("nys_pull_dataset supports lookup by generated key as well as UID", {
 })
 
 test_that("nys_pull_dataset input validation errors", {
+  skip_if_offline()
   expect_error(
     nys_pull_dataset(dataset = NA_character_),
     "`dataset` must be"
@@ -216,6 +216,7 @@ test_that("nys_pull_dataset supports clean_names/coerce_types toggles", {
   skip_if_not_installed("vcr")
   skip_if_not_installed("webmockr")
   skip_if_not_installed("curl")
+  skip_if_offline()
   skip_if_no_cassette("nys_pull_dataset_toggles")
 
   dataset_uid <- "kwxv-fwze"

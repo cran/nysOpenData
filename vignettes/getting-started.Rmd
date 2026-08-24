@@ -11,8 +11,12 @@ vignette: >
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
-  comment = "#>"
+  comment = "#>",
+  warning = FALSE,
+  message = FALSE
 )
+
+has_nys_api <- interactive() && curl::has_internet()
 ```
 
 ```{r setup}
@@ -34,7 +38,7 @@ The primary way to pull data in this package is the `nys_pull_dataset()` functio
 
 The first step would be to call the `nys_list_datasets()` to see what datasets are in the list and available to use in the `nys_pull_dataset()` function. This provides information for thousands of datasets found on the portal.
 
-```{r nys-list-datasets}
+```{r nys-list-datasets, eval=has_nys_api}
 nys_list_datasets() |> head()
 ```
 
@@ -42,12 +46,12 @@ The output includes columns such as the dataset title, description, and link to 
 
 For instance, if we want to pull the the dataset `Lottery Cash 4 Life Winning Numbers: Beginning 2014`, we can use either of the methods below:
 
-```{r nys-lottery1-pull}
+```{r nys-lottery1-pull, eval=has_nys_api}
 nys_cash_for_life_uid <- nys_pull_dataset(
   dataset = "kwxv-fwze", limit = 2)
 
 nys_cash_for_life_key <- nys_pull_dataset(
-  dataset = "lottery_cash_4_life_winning_numbers_beginning_2014", limit = 2)
+  dataset = "lottery_cash_4_life_winning_numbers_2014_2026_retired_game", limit = 2)
 ```
 
 No matter if we put the `uid` or the `key` as the value for `dataset =`, we successfully get the data! 
@@ -87,7 +91,7 @@ Every day, New York State hosts the **Cash 4 Life** lottery, and the dates and w
 
 Let’s filter the dataset to only include rows where the `cash_ball` is "04". The `nys_pull_dataset()` function can filter based off any of the columns in the dataset. To filter, we add `filters = list()` and put whatever filters we would like inside. From our `colnames` call before, we know that there is a column called "cash_ball" which we can use to accomplish this.
 
-```{r filter-cash-ball4}
+```{r filter-cash-ball4, eval=has_nys_api}
 
 lottery_04 <- nys_pull_dataset(dataset = "kwxv-fwze",limit = 2, filters = list(cash_ball = "04"))
 lottery_04
@@ -101,7 +105,7 @@ Success! From calling the `lottery_04` dataset we see there are only 2 rows of d
 
 We can also add more than one criteria when filtering.
 
-```{r}
+```{r adding-criteria, eval=has_nys_api}
 lottery_01_02 <- nys_pull_dataset(dataset = "kwxv-fwze",limit = 2, filters = list(cash_ball = c("01","02")))
 lottery_01_02
 ```
@@ -113,7 +117,7 @@ Now that we have successfully pulled the data and have it in R, let's do a mini 
 
 To do this, we will create a bar graph of the Cash Ball frequencies.
 
-```{r compaint-type-graph, fig.alt="Horizontal bar chart showing the frequency of Cash Ball numbers in New York Cash 4 Life lottery winning tickets. Each bar represents how often a specific Cash Ball number appears in the sample.", fig.cap="Frequency of Cash Ball numbers among recent New York Cash 4 Life lottery winning tickets. Bars are ordered from least to most frequent to highlight the distribution of outcomes.", fig.height=5, fig.width=7}
+```{r compaint-type-graph, eval=has_nys_api, fig.alt="Horizontal bar chart showing the frequency of Cash Ball numbers in New York Cash 4 Life lottery winning tickets. Each bar represents how often a specific Cash Ball number appears in the sample.", fig.cap="Frequency of Cash Ball numbers among recent New York Cash 4 Life lottery winning tickets. Bars are ordered from least to most frequent to highlight the distribution of outcomes.", fig.height=5, fig.width=7}
 # Visualizing the distribution, ordered by frequency
 
 lottery <- nys_pull_dataset(dataset = "kwxv-fwze",limit = 50)
@@ -145,4 +149,4 @@ As demonstrated in this vignette, the package provides a seamless workflow for t
 
 If you use this package for research or educational purposes, please cite it as follows:
 
-Martinez C (2026). nysOpenData: Convenient Access to nys Open Data API Endpoints. R package version 0.1.0, <https://martinezc1.github.io/nysOpenData/>.
+Martinez C (2026). nysOpenData: Convenient Access to nys Open Data API Endpoints. R package version 0.1.3, <https://martinezc1.github.io/nysOpenData/>.
